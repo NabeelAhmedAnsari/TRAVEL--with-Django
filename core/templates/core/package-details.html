@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Package-Details</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            z-index: 999;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            transition: 0.5s ease;
+
+        }
+
+        header .brand {
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+
+        }
+
+        header .navigation {
+            position: relative;
+        }
+
+        header .navigation .navigation-items a {
+            position: relative;
+            color: #000;
+            font-size: 1em;
+            font-weight: 500;
+            text-decoration: none;
+            margin-left: 30px;
+            transform: 0.3s ease;
+
+        }
+
+        header .navigation .navigation-items a:before {
+            content: '';
+            position: absolute;
+            background: #000;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            /* left: 0; */
+            transition: 0.4s ease;
+
+        }
+
+        header .navigation .navigation-items a:hover:before {
+            width: 100%;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .pricing-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+
+        }
+
+        .destination-section {
+            margin-bottom: 60px;
+        }
+
+        .destination-title {
+            text-align: center;
+            color: black;
+            font-size: 2.2em;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.6s ease;
+            position: relative;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .pricing-card.featured {
+            border: 3px solid #304541;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -15px;
+            right: 30px;
+            background: #99c0b8;
+            color: black;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .pricing-header {
+            text-align: center;
+            padding-bottom: 30px;
+            border-bottom: 2px solid #213638;
+            margin-bottom: 30px;
+        }
+
+        .package-type {
+            color: black;
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .price span {
+            font-size: 0.4em;
+            color: #888;
+        }
+
+        .duration {
+            color: #666;
+            font-size: 1.2em;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .features-list li {
+            padding: 12px 0;
+            color: black;
+            font-size: 0.95em;
+            border-bottom: 1px solid #7b8383;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            color: #087b64;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .book-btn {
+            display: block;
+            width: 100%;
+            background: #213638;
+            color: #fff;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .book-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #447074;
+        }
+
+         .footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 80px 40px;
+            border-radius: 1px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap; 
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        .footer-left h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .footer-left p {
+            font-size: 42px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 16px 24px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 50px;
+            color: #999;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .email-input:focus {
+            border-color: #555;
+        }
+
+        .subscribe-btn {
+            padding: 16px 40px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .subscribe-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .footer-right {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .palm-icon {
+            font-size: 32px;
+        }
+
+        .footer-brand h3 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .footer-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            max-width: 450px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #ccc;
+            transform: translateY(-3px);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+         @media (max-width: 768px) {
+            .footer {
+                padding: 40px 30px 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-left h2,
+            .footer-left p {
+                font-size: 32px;
+            }
+
+            .footer-brand h3 {
+                font-size: 36px;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-btn {
+                width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            header .navigation-items a {
+                margin-left: 15px;
+                font-size: 0.9em;
+            }
+
+            .page-header h1 {
+                font-size: 2em;
+            }
+
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <a href="#" class="brand">Travel</a>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="/">Home</a>
+                <a href="/destination/">Destination</a>
+                <a href="/packages/">Explore Packages</a>
+                <a href="/Gallery/">Gallery</a>
+                <a href="/contact/">Contact</a>
+                <a href="/login/">LogIn</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Package Pricing</h1>
+        <p>Choose the perfect package for your journey</p>
+    </div>
+
+    <div class="pricing-container">
+        <!-- Kashmir Packages -->
+        <div class="destination-section">
+            <h2 class="destination-title">Jammu & Kashmir Packages</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Budget Package</div>
+                        <div class="price">₹18,999<span>/person</span></div>
+                        <div class="duration">5 Days / 4 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Standard hotel accommodation</li>
+                        <li>Daily breakfast included</li>
+                        <li>Srinagar Dal Lake shikara ride</li>
+                        <li>Visit to Mughal Gardens</li>
+                        <li>Local sightseeing by car</li>
+                        <li>Airport transfers</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <div class="package-type">Standard Package</div>
+                        <div class="price">₹35,999<span>/person</span></div>
+                        <div class="duration">6 Days / 5 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3-star hotel accommodation</li>
+                        <li>All meals included (breakfast & dinner)</li>
+                        <li>Srinagar, Gulmarg & Pahalgam</li>
+                        <li>Gondola cable car ride</li>
+                        <li>Betaab Valley & Aru Valley visit</li>
+                        <li>Professional tour guide</li>
+                        <li>All transfers & sightseeing</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Premium Package</div>
+                        <div class="price">₹65,999<span>/person</span></div>
+                        <div class="duration">7 Days / 6 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>5-star deluxe accommodation</li>
+                        <li>All meals with special cuisines</li>
+                        <li>Srinagar, Gulmarg, Pahalgam & Sonmarg</li>
+                        <li>Premium gondola experience</li>
+                        <li>Private houseboat stay on Dal Lake</li>
+                        <li>Luxury vehicle with chauffeur</li>
+                        <li>Photography sessions</li>
+                        <li>24/7 concierge service</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+       
+        <!-- Ladakh Packages -->
+        <div class="destination-section">
+            <h2 class="destination-title">Ladakh Packages</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Budget Package</div>
+                        <div class="price">₹22,999<span>/person</span></div>
+                        <div class="duration">5 Days / 4 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Budget hotel accommodation</li>
+                        <li>Daily breakfast</li>
+                        <li>Leh local sightseeing</li>
+                        <li>Pangong Lake day trip</li>
+                        <li>Magnetic Hill visit</li>
+                        <li>Airport transfers</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <div class="package-type">Standard Package</div>
+                        <div class="price">₹42,999<span>/person</span></div>
+                        <div class="duration">6 Days / 5 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3-star hotel accommodation</li>
+                        <li>All meals included</li>
+                        <li>Leh, Nubra Valley & Pangong</li>
+                        <li>Khardung La pass crossing</li>
+                        <li>Camel safari in Nubra</li>
+                        <li>Monastery visits</li>
+                        <li>Oxygen support included</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Premium Package</div>
+                        <div class="price">₹78,999<span>/person</span></div>
+                        <div class="duration">8 Days / 7 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Luxury hotel & camps</li>
+                        <li>Gourmet meals included</li>
+                        <li>Complete Ladakh circuit</li>
+                        <li>Tso Moriri Lake visit</li>
+                        <li>Premium camping at Pangong</li>
+                        <li>Professional photography</li>
+                        <li>Luxury SUV with driver</li>
+                        <li>Medical support & oxygen</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Delhi Packages -->
+        <div class="destination-section">
+            <h2 class="destination-title">Delhi Packages</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Budget Package</div>
+                        <div class="price">₹8,999<span>/person</span></div>
+                        <div class="duration">3 Days / 2 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Budget hotel accommodation</li>
+                        <li>Daily breakfast</li>
+                        <li>Red Fort & India Gate</li>
+                        <li>Qutub Minar visit</li>
+                        <li>Chandni Chowk walking tour</li>
+                        <li>Metro pass included</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <div class="package-type">Standard Package</div>
+                        <div class="price">₹16,999<span>/person</span></div>
+                        <div class="duration">4 Days / 3 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3-star hotel in central location</li>
+                        <li>Breakfast & dinner included</li>
+                        <li>Old & New Delhi full tour</li>
+                        <li>Lotus Temple, Akshardham</li>
+                        <li>Shopping at Connaught Place</li>
+                        <li>Street food tour</li>
+                        <li>Private car for sightseeing</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Premium Package</div>
+                        <div class="price">₹32,999<span>/person</span></div>
+                        <div class="duration">5 Days / 4 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>5-star luxury hotel</li>
+                        <li>All meals at fine dining</li>
+                        <li>Heritage walks with expert</li>
+                        <li>Exclusive museum access</li>
+                        <li>Cultural show tickets</li>
+                        <li>Spa & wellness session</li>
+                        <li>Luxury car with chauffeur</li>
+                        <li>Personal concierge</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mumbai Packages -->
+        <div class="destination-section">
+            <h2 class="destination-title">Mumbai Packages</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Budget Package</div>
+                        <div class="price">₹9,499<span>/person</span></div>
+                        <div class="duration">3 Days / 2 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Budget hotel stay</li>
+                        <li>Daily breakfast</li>
+                        <li>Gateway of India visit</li>
+                        <li>Marine Drive evening walk</li>
+                        <li>Elephanta Caves ferry trip</li>
+                        <li>Local train experience</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <div class="package-type">Standard Package</div>
+                        <div class="price">₹18,999<span>/person</span></div>
+                        <div class="duration">4 Days / 3 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3-star hotel near city center</li>
+                        <li>Breakfast & dinner included</li>
+                        <li>City tour with private cab</li>
+                        <li>Juhu Beach & Bandra tour</li>
+                        <li>Bollywood studio visit</li>
+                        <li>Shopping at Colaba Causeway</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Premium Package</div>
+                        <div class="price">₹36,999<span>/person</span></div>
+                        <div class="duration">5 Days / 4 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>5-star luxury hotel</li>
+                        <li>All meals included</li>
+                        <li>Private yacht experience</li>
+                        <li>Exclusive Bollywood tour</li>
+                        <li>Fine dining experiences</li>
+                        <li>Spa & wellness session</li>
+                        <li>Luxury car with driver</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kerala Packages -->
+        <div class="destination-section">
+            <h2 class="destination-title">Kerala Packages</h2>
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Budget Package</div>
+                        <div class="price">₹10,999<span>/person</span></div>
+                        <div class="duration">4 Days / 3 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Comfort budget hotel</li>
+                        <li>Daily breakfast</li>
+                        <li>Munnar sightseeing</li>
+                        <li>Tea plantation visit</li>
+                        <li>Waterfalls tour</li>
+                        <li>Shared cab service</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card featured">
+                    <span class="featured-badge">Most Popular</span>
+                    <div class="pricing-header">
+                        <div class="package-type">Standard Package</div>
+                        <div class="price">₹22,499<span>/person</span></div>
+                        <div class="duration">5 Days / 4 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3-star resort & hotel stay</li>
+                        <li>Breakfast & dinner included</li>
+                        <li>Munnar & Alleppey tour</li>
+                        <li>Houseboat stay (1 night)</li>
+                        <li>Backwaters cruise</li>
+                        <li>Private sightseeing cab</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <div class="package-type">Premium Package</div>
+                        <div class="price">₹44,999<span>/person</span></div>
+                        <div class="duration">6 Days / 5 Nights</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>Luxury resort & villa stay</li>
+                        <li>All meals included</li>
+                        <li>Private houseboat experience</li>
+                        <li>Ayurvedic spa therapy</li>
+                        <li>Beach resort in Kovalam</li>
+                        <li>Cultural Kathakali show</li>
+                        <li>Luxury private transfers</li>
+                    </ul>
+                    <a href="/contact/" class="book-btn">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h2>Do what you love Travelling.</h2>
+                <p>Leave the rest to us</p>
+                <div class="subscribe-form">
+                    <input type="email" class="email-input" placeholder="Travelling@gmail.com">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-brand">
+                    <span class="palm-icon">🌴</span>
+                    <h3>Travelling</h3>
+                </div>
+                <p class="footer-description">
+                    From majestic mountains to vibrant cities — experience the heart and soul of incredible destinations.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Attractive UI © 2025. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

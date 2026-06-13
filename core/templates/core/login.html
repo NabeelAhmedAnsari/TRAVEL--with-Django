@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+                       * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFFFFF;;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        header {
+            z-index: 999;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            transition: 0.5s ease;
+
+        }
+
+        header .brand {
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+
+        }
+
+        header .navigation {
+            position: relative;
+        }
+
+        header .navigation .navigation-items a {
+            position: relative;
+            color: #000;
+            font-size: 1em;
+            font-weight: 500;
+            text-decoration: none;
+            margin-left: 30px;
+            transform: 0.3s ease;
+
+        }
+
+        header .navigation .navigation-items a:before {
+            content: '';
+            position: absolute;
+            background: #000;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            /* left: 0; */
+            transition: 0.4s ease;
+
+        }
+
+        header .navigation .navigation-items a:hover:before {
+            width: 100%;
+        }
+
+         .back-home {
+            position: absolute;
+            top: 90px;
+            left: 30px;
+            color: #24565C;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 25px;
+            background: #fff;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(36, 86, 92, 0.1);
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(36, 86, 92, 0.2);
+        }
+
+        .login-container {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(36, 86, 92, 0.15);
+            max-width: 450px;
+            width: 100%;
+            padding: 50px 40px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .login-header h1 {
+            color: #24565C;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 1em;
+        }
+
+          .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #24565C;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #CCD6D4;
+            border-radius: 8px;
+            font-size: 1em;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #f9f9f9;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #24565C;
+            background: #fff;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.9em;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: #666;
+        }
+
+        .remember-me input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 8px;
+            cursor: pointer;
+            accent-color: #24565C;
+        }
+
+        .forgot-password {
+            color: #24565C;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            opacity: 0.7;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: #24565C;
+            color: #fff;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            background: #1a4147;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(36, 86, 92, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <a href="#" class="brand">Travel</a>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="/">Home</a>
+                <a href="/destination/">Destination</a>
+                <a href="/packages/">Explore Packages</a>
+                <a href="/Gallery/">Gallery</a>
+                <a href="/contact/">Contact</a>
+                <a href="/login/">LogIn</a>
+            </div>
+        </div>
+    </header>
+
+    <a href="/" class="back-home">← Back to Home</a>
+
+    <div class="login-container">
+        <div class="login-header">
+            <h1>Welcome Back</h1>
+            <p>Login to your account</p>
+        </div>
+
+         <form action="#">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" placeholder="your@email.com" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" name="remember">
+                    Remember me
+                </label>
+                <a href="#" class="forgot-password">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="login-btn">Login</button>
+    
+</body>
+</html>

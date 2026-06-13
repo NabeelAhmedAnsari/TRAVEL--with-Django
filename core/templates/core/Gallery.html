@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+                * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        header {
+            z-index: 999;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            transition: 0.5s ease;
+
+        }
+
+        header .brand {
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+
+        }
+
+        header .navigation {
+            position: relative;
+        }
+
+        header .navigation .navigation-items a {
+            position: relative;
+            color: #000;
+            font-size: 1em;
+            font-weight: 500;
+            text-decoration: none;
+            margin-left: 30px;
+            transform: 0.3s ease;
+
+        }
+
+        header .navigation .navigation-items a:before {
+            content: '';
+            position: absolute;
+            background: #000;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            /* left: 0; */
+            transition: 0.4s ease;
+
+        }
+
+        header .navigation .navigation-items a:hover:before {
+            width: 100%;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            color: black;
+        }
+
+        .page-header h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease;
+        }
+
+         .filter-buttons {
+            text-align: center;
+            padding: 30px 20px;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .filter-btn {
+            background: #213638;
+            color: white;
+            border: 2px solid transparent;
+            padding: 12px 30px;
+            margin: 5px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+         .filter-btn:hover,
+        .filter-btn.active {
+            background: #395f62;
+            border-color: black;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px 20px 80px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            animation: fadeIn 0.6s ease;
+        }
+
+         .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+         .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+         .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h3 {
+            color: #fff;
+            font-size: 1.2em;
+            margin-bottom: 5px;
+        }
+
+        .gallery-overlay p {
+            color: #ddd;
+            font-size: 0.9em;
+        }
+
+         .footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 80px 40px;
+            border-radius: 1px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap; 
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        .footer-left h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .footer-left p {
+            font-size: 42px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 16px 24px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 50px;
+            color: #999;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .email-input:focus {
+            border-color: #555;
+        }
+
+        .subscribe-btn {
+            padding: 16px 40px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .subscribe-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .footer-right {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .palm-icon {
+            font-size: 32px;
+        }
+
+        .footer-brand h3 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .footer-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            max-width: 450px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #ccc;
+            transform: translateY(-3px);
+        }
+
+         @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+         @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            header .navigation-items a {
+                margin-left: 15px;
+                font-size: 0.9em;
+            }
+
+            .page-header h1 {
+                font-size: 2em;
+            }
+
+            .destination-card {
+                flex-direction: column;
+            }
+
+            .destination-card img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .destination-info {
+                padding: 25px;
+            }
+        }
+
+         @media (max-width: 768px) {
+            .footer {
+                padding: 40px 30px 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-left h2,
+            .footer-left p {
+                font-size: 32px;
+            }
+
+            .footer-brand h3 {
+                font-size: 36px;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-btn {
+                width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">Travel</a>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="/">Home</a>
+                <a href="/destination/">Destination</a>
+                <a href="/packages/">Explore Packages</a>
+                <a href="/Gallery/">Gallery</a>
+                <a href="/contact/">Contact</a>
+                <a href="/login/">LogIn</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Travel Gallery</h1>
+        <p>Capturing moments from our incredible journeys</p>
+    </div>
+
+    <div class="filter-buttons">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Kashmir</button>
+        <button class="filter-btn">Ladakh</button>
+        <button class="filter-btn">Delhi</button>
+        <button class="filter-btn">Mumbai</button>
+        <button class="filter-btn">Kerala</button>
+    </div>
+
+    <div class="gallery-container">
+        <div class="gallery-item">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/dal-lake-srinagar-city-body?qlt=82&ts=1726729392352" alt="Kashmir">
+            <div class="gallery-overlay">
+                <h3>Dal Lake</h3>
+                <p>Srinagar, Kashmir</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://wildfloc.com/wp-content/uploads/2025/04/1-1.webp" alt="Ladakh">
+            <div class="gallery-overlay">
+                <h3>Pangong Lake</h3>
+                <p>Ladakh</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=600" alt="Delhi">
+            <div class="gallery-overlay">
+                <h3>India Gate</h3>
+                <p>New Delhi</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?w=600" alt="Mumbai">
+            <div class="gallery-overlay">
+                <h3>Gateway of India</h3>
+                <p>Mumbai</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=600" alt="Kerala">
+            <div class="gallery-overlay">
+                <h3>Kerala Backwaters</h3>
+                <p>Alleppey, Kerala</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://tripmore.in/wp-content/uploads/2022/04/Gulmarg-pics-1024x1024.jpg" alt="Kashmir">
+            <div class="gallery-overlay">
+                <h3>Gulmarg</h3>
+                <p>Kashmir</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://www.groundreport.in/wp-content/uploads/2022/08/VTubGJnWJaFQTNyqQY1P.jpg" alt="Ladakh">
+            <div class="gallery-overlay">
+                <h3>Nubra Valley</h3>
+                <p>Ladakh</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/lotus-temple-delhi-1-attr-hero?qlt=82&ts=1742182268849" alt="Delhi">
+            <div class="gallery-overlay">
+                <h3>Lotus Temple</h3>
+                <p>Delhi</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://solotravelworld.travel.blog/wp-content/uploads/2020/05/solo-travel-world.png" alt="Mumbai">
+            <div class="gallery-overlay">
+                <h3>Marine Drive</h3>
+                <p>Mumbai</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://www.holidify.com/images/cmsuploads/compressed/Munnar66_20181211014155.jpg" alt="Kerala">
+            <div class="gallery-overlay">
+                <h3>Munnar Tea Gardens</h3>
+                <p>Kerala</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://assets.cntraveller.in/photos/60ba1148a1a415b43b10b8a0/master/pass/Getaways-Lead.jpg" alt="Kashmir">
+            <div class="gallery-overlay">
+                <h3>Pahalgam</h3>
+                <p>Kashmir</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://stampedmoments.com/wp-content/uploads/2024/10/thiksey-monastery-3.jpg" alt="Ladakh">
+            <div class="gallery-overlay">
+                <h3>Monastery</h3>
+                <p>Leh, Ladakh</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://cdn.britannica.com/20/189820-050-D650A54D/Red-Fort-Old-Delhi-India.jpg" alt="Delhi">
+            <div class="gallery-overlay">
+                <h3>Red Fort</h3>
+                <p>Old Delhi</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://boundlessexplorism.com/wp-content/uploads/2025/01/pexels-baakya-18125024-1024x1024.jpg" alt="Mumbai">
+            <div class="gallery-overlay">
+                <h3>Chhatrapati Shivaji Terminus</h3>
+                <p>Mumbai</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://media-cdn.tripadvisor.com/media/photo-c/1280x250/05/12/dd/fa/kovalam.jpg" alt="Kerala">
+            <div class="gallery-overlay">
+                <h3>Kovalam Beach</h3>
+                <p>Kerala</p>
+            </div>
+        </div>
+
+        <div class="gallery-item">
+            <img src="https://tripmore.in/wp-content/uploads/2024/09/Sonmarg-pic-04-1024x1024.jpg" alt="Kashmir">
+            <div class="gallery-overlay">
+                <h3>Sonmarg</h3>
+                <p>Kashmir</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h2>Do what you love Travelling.</h2>
+                <p>Leave the rest to us</p>
+                <div class="subscribe-form">
+                    <input type="email" class="email-input" placeholder="Travelling@gmail.com">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-brand">
+                    <span class="palm-icon">🌴</span>
+                    <h3>Travelling</h3>
+                </div>
+                <p class="footer-description">
+                    From majestic mountains to vibrant cities — experience the heart and soul of incredible destinations.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Attractive UI © 2025. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </div>
+    </footer>
+
+    
+
+</body>
+</html>

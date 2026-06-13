@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations - Travel</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+
+        }
+
+        body {
+            font-family: 'segoe UI', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #FFFFFF;
+            min-height: 100vh;
+        }
+
+        header {
+            z-index: 999;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 200px;
+            transition: 0.5s ease;
+
+        }
+
+        header .brand {
+            color: #000;
+            text-decoration: none;
+            font-size: 1.5em;
+            font-weight: 700;
+            text-transform: uppercase;
+
+        }
+
+        header .navigation {
+            position: relative;
+        }
+
+        header .navigation .navigation-items a {
+            position: relative;
+            color: #000;
+            font-size: 1em;
+            font-weight: 500;
+            text-decoration: none;
+            margin-left: 30px;
+            transform: 0.3s ease;
+
+        }
+
+        header .navigation .navigation-items a:before {
+            content: '';
+            position: absolute;
+            background: #000;
+            width: 0;
+            height: 3px;
+            bottom: 0;
+            /* left: 0; */
+            transition: 0.4s ease;
+
+        }
+
+        header .navigation .navigation-items a:hover:before {
+            width: 100%;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 15px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .page-header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .destinations-container{
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 80px;
+        }
+
+        .destination-card{
+            background: #CFE7E5;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow:  0 5px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.6s ease;
+
+        }
+
+        .destination-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .destination-card img {
+            width: 45%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .destination-info {
+            padding: 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .destination-info h2{
+            color: black;
+            font-size: 2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .destination-info p {
+            color: black;
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .destination-info .btn{
+            display: inline-block;
+            background: #213638;
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            align-self: flex-start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+         .footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 80px 40px;
+            border-radius: 1px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 60px;
+            margin-bottom: 50px;
+            flex-wrap: wrap; 
+        }
+
+        .footer-left {
+            flex: 1;
+            min-width: 300px;
+        }
+        .footer-left h2 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+
+        .footer-left p {
+            font-size: 42px;
+            color: #666;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        .email-input {
+            flex: 1;
+            padding: 16px 24px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 50px;
+            color: #999;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .email-input:focus {
+            border-color: #555;
+        }
+
+        .subscribe-btn {
+            padding: 16px 40px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .subscribe-btn:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+        }
+
+        .footer-right {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .palm-icon {
+            font-size: 32px;
+        }
+
+        .footer-brand h3 {
+            font-size: 48px;
+            font-weight: 700;
+        }
+
+        .footer-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #ccc;
+            max-width: 450px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .social-links a {
+            color: #fff;
+            font-size: 20px;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: #ccc;
+            transform: translateY(-3px);
+        }
+
+       
+
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+         @media (max-width: 768px) {
+            header {
+                padding: 15px 20px;
+            }
+
+            header .navigation-items a {
+                margin-left: 15px;
+                font-size: 0.9em;
+            }
+
+            .page-header h1 {
+                font-size: 2em;
+            }
+
+            .destination-card {
+                flex-direction: column;
+            }
+
+            .destination-card img {
+                width: 100%;
+                height: 250px;
+            }
+
+            .destination-info {
+                padding: 25px;
+            }
+        }
+
+         @media (max-width: 768px) {
+            .footer {
+                padding: 40px 30px 30px;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                gap: 40px;
+            }
+
+            .footer-left h2,
+            .footer-left p {
+                font-size: 32px;
+            }
+
+            .footer-brand h3 {
+                font-size: 36px;
+            }
+
+            .subscribe-form {
+                flex-direction: column;
+            }
+
+            .subscribe-btn {
+                width: 100%;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+   <header>
+        <a href="#" class="brand">Travel</a>
+        <div class="navigation">
+            <div class="navigation-items">
+                <a href="/">Home</a>
+                <a href="/destination/">Destination</a>
+                <a href="/packages/">Explore Packages</a>
+                <a href="/Gallery/">Gallery</a>
+                <a href="/contact/">Contact</a>
+                <a href="/login/">LogIn</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-header">
+        <h1>Explore India</h1>
+        <p>Discover the beauty and diversity of incredible destinations</p>
+    </div>
+
+    <div class="destinations-container">
+        <div class="destination-card">
+            <img src="https://s7ap1.scene7.com/is/image/incredibleindia/2-gulmarg-kashmir-j_k-city-hero?qlt=82&ts=1742154685264"
+                alt="Jammu Kashmir">
+            <div class="destination-info">
+                <h2>Jammu & Kashmir</h2>
+                <p>Experience the paradise on earth with stunning valleys, pristine lakes, and snow-capped mountains.
+                    From the beautiful Dal Lake in Srinagar to the meadows of Gulmarg and Pahalgam, Kashmir offers
+                    breathtaking natural beauty and rich cultural heritage that will leave you mesmerized.</p>
+                <a href="/packages/" class="btn">Explore Packages</a>
+
+
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg/250px-Road_Padum_Zanskar_Range_Jun24_A7CR_00818.jpg" alt="Ladakh">
+            <div class="destination-info">
+                <h2>Ladakh</h2>
+                <p>Discover the land of high passes with dramatic landscapes, ancient monasteries, and crystal-clear
+                    blue lakes. Experience the thrill of riding through the highest motorable roads, witness the
+                    stunning Pangong Lake, and immerse yourself in the unique Buddhist culture of this magnificent
+                    region.</p>
+                <a href="/packages/" class="btn">Explore Packages</a>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1587474260584-136574528ed5?w=800" alt="Delhi">
+            <div class="destination-info">
+                <h2>Delhi</h2>
+                <p>Explore India's vibrant capital where ancient history meets modern culture. Visit iconic landmarks
+                    like India Gate, Red Fort, and Qutub Minar. Experience the bustling markets of Chandni Chowk, savor
+                    diverse cuisines, and witness the perfect blend of old-world charm and contemporary lifestyle.</p>
+                <a href="/packages/" class="btn">Explore Packages</a>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1566552881560-0be862a7c445?w=800" alt="Mumbai">
+            <div class="destination-info">
+                <h2>Mumbai</h2>
+                <p>Experience the city that never sleeps - India's financial capital and entertainment hub. From the
+                    iconic Gateway of India to Marine Drive's scenic coastline, vibrant street food culture, Bollywood
+                    glamour, and colonial architecture, Mumbai offers an energetic urban experience like no other.</p>
+                <a href="/packages/" class="btn">Explore Packages</a>
+            </div>
+        </div>
+
+        <div class="destination-card">
+            <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?w=800" alt="Kerala">
+            <div class="destination-info">
+                <h2>Kerala</h2>
+                <p>Discover God's Own Country with its serene backwaters, lush green landscapes, and pristine beaches.
+                    Cruise through the tranquil backwaters of Alleppey, explore the tea gardens of Munnar, experience
+                    Ayurvedic wellness, and immerse yourself in the rich cultural traditions of this tropical paradise.
+                </p>
+                <a href="/packages/" class="btn">Explore Packages</a>
+            </div>
+        </div>
+    </div>
+
+     <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-left">
+                <h2>Do what you love Travelling.</h2>
+                <p>Leave the rest to us</p>
+                <div class="subscribe-form">
+                    <input type="email" class="email-input" placeholder="Travelling@gmail.com">
+                    <button class="subscribe-btn">Subscribe</button>
+                </div>
+            </div>
+            <div class="footer-right">
+                <div class="footer-brand">
+                    <span class="palm-icon">🌴</span>
+                    <h3>Travelling</h3>
+                </div>
+                <p class="footer-description">
+                    From majestic mountains to vibrant cities — experience the heart and soul of incredible destinations.
+                </p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p class="copyright">Attractive UI © 2025. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#" aria-label="YouTube">▶️</a>
+                <a href="#" aria-label="Facebook">f</a>
+                <a href="#" aria-label="Twitter">🐦</a>
+                <a href="#" aria-label="Instagram">📷</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

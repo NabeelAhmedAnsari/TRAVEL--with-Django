@@ -1,0 +1,102 @@
+@font-face {
+  font-family: 'MyCustomFont'; /* A name you choose to refer to your font */
+  src: url('/assets/SFC\ Camphard.ttf') format('woff2'),;
+  font-weight: normal; /* Define weight and style if the font file is regular */
+  font-style: normal;
+  font-display: swap; /* Optional, helps control font loading behavior */
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+section{
+    padding: 100px 200px;
+}
+
+.home{
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #2696E9;
+
+}
+
+.home:before{
+    z-index: 777;
+    content: ' ';
+    position:absolute;
+    /* background: rgba(3, 96, 251, 0.3); */
+    width: 100%;
+    height: 100%;
+    /* top: 0;
+    left: 0; */
+}
+
+.home .content{
+    z-index: 888;
+    color: BLACK;
+    width: 70%;
+    margin-top: 50px;
+
+}
+
+.home .content h1{
+    font-family: 'MyCustomFont';
+    font-size: 4em;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    line-height:75px ;
+    margin-bottom: 40px;
+
+}
+
+
+.home .content p{
+    font-size: 2em;
+    margin-bottom: 65px;
+}
+.home .content a{
+    background:#213638;
+    padding: 15px 35px;
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 500;
+    text-decoration: none;
+    border-radius: 2px;
+}
+
+.home video{
+    z-index: 000;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+footer{
+    text-align: center;
+}
+
+
+@media (max-width: 1040px) {
+    header {
+    padding: 12px 20px;
+}
+    section {
+    padding: 100px 20px;
+}
+    header .navigation{
+        display: none;
+    }
+}
